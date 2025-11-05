@@ -51,18 +51,18 @@
 
 @layer utilities {
   .animate-slide {
-    animation: slide-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: fade-in 360ms ease-out both;
   }
 }
 
-@keyframes slide-in {
+@keyframes fade-in {
   0% {
     opacity: 0;
-    transform: translateX(32px);
+    transform: scale(0.98);
   }
   100% {
     opacity: 1;
-    transform: translateX(0);
+    transform: scale(1);
   }
 }
 

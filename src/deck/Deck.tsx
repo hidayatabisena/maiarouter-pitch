@@ -266,8 +266,8 @@ export default function Deck({
       </main>
 
       <footer className="print-hidden sticky bottom-0 z-10 px-4 py-2 text-center text-xs text-white/50">
-        MAIA AI Platform - Unified Many LLMs into single dashboard • Use ←/→ or
-        H/L, Space, Home/End • P: Print • F: Fullscreen
+        MAIA AI Platform - Unified any LLMs into single dashboard • Use ←/→,
+        Space, Home/End • P: Print • F: Fullscreen • L: Laser • S: Scribble
       </footer>
     </div>
   );

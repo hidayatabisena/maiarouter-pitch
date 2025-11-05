@@ -40,7 +40,7 @@ Update the iframe source in `src/slides/IframeDemoSlide.tsx` to point to your li
 - Typography: `-apple-system`, `system-ui`, `SF Pro Text`, `SF Pro Display`, `Segoe UI`, `Roboto`, `Inter`, `Helvetica Neue`, `Arial`, `Noto Sans`, `Apple Color Emoji`, `Segoe UI Emoji`
 
 ## Author
-Hidayat Abisena (https://www.linkedin.com/in/hidayat-abisena)[https://www.linkedin.com/in/hidayat-abisena]
+[Hidayat Abisena](https://www.linkedin.com/in/hidayat-abisena)
 
 ## License
 MIT

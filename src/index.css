@@ -53,6 +53,18 @@
   .animate-slide {
     animation: fade-in 360ms ease-out both;
   }
+  .animate-float-slow {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-float-medium {
+    animation: float 4.5s ease-in-out infinite;
+  }
+  .animate-float-fast {
+    animation: float 3.5s ease-in-out infinite;
+  }
+  .animate-orbit {
+    animation: orbit 16s linear infinite;
+  }
 }
 
 @keyframes fade-in {
@@ -63,6 +75,25 @@
   100% {
     opacity: 1;
     transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
   }
 }
 

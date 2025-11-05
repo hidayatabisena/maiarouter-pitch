@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global theme + typography */
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-maia-base text-white font-sans;
+  }
+
+  ::selection {
+    background: #8ac44b22;
+    color: #e8f8d9;
+  }
+}
+
+/* Utility for subtle panels/buttons on dark */
+@layer components {
+  .panel {
+    @apply bg-maia-panel/95 border border-white/10 rounded-2xl shadow-soft;
+  }
+  .btn {
+    @apply px-3 py-1.5 rounded-md border border-white/10 bg-white/5 text-white/90 hover:bg-white/10 transition-colors;
+  }
+  .btn-ghost {
+    @apply px-2 py-1 rounded-md text-white/70 hover:bg-white/5 border border-transparent;
+  }
+  .progress {
+    @apply h-1.5 rounded-full bg-white/10 overflow-hidden;
+  }
+  .progress-bar {
+    @apply h-full bg-maia-accent;
+  }
+}
+
+/* Print mode helpers */
+.print-page-break {
+  page-break-after: always;
+}
+
+/* Ensure each slide prints on its own page */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .print-hidden {
+    display: none !important;
+  }
+  .slide {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+}

@@ -6,6 +6,7 @@ import {
   useState,
   type ComponentType,
 } from "react";
+import { Maximize2, Minimize2, Printer, PrinterCheck } from "lucide-react";
 import useHashIndex from "./useHashIndex";
 
 type DeckProps = {
@@ -201,22 +202,36 @@ export default function Deck({
               →
             </button>
             <button
-              className="btn"
+              className="btn flex items-center justify-center"
               onClick={() => onTogglePrint?.()}
               aria-pressed={printMode}
               aria-label="Toggle print mode (P)"
               title="Toggle print mode (P)"
             >
-              {printMode ? "Exit Print" : "Print Mode"}
+              {printMode ? (
+                <PrinterCheck className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Printer className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span className="sr-only">
+                {printMode ? "Exit print mode" : "Enter print mode"}
+              </span>
             </button>
             <button
-              className="btn"
+              className="btn flex items-center justify-center"
               onClick={() => toggleFullscreen()}
               aria-pressed={fullscreenActive}
               aria-label="Toggle fullscreen (F)"
               title="Toggle fullscreen (F)"
             >
-              {fullscreenActive ? "Exit Fullscreen" : "Fullscreen"}
+              {fullscreenActive ? (
+                <Minimize2 className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Maximize2 className="h-4 w-4" aria-hidden="true" />
+              )}
+              <span className="sr-only">
+                {fullscreenActive ? "Exit fullscreen" : "Enter fullscreen"}
+              </span>
             </button>
           </div>
         </div>

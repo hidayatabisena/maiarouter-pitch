@@ -82,7 +82,7 @@ const LaserCanvas = ({
   hotkeys
 }: LaserCanvasProps) => {
   const [mode, setMode] = useState<Mode>(initialMode);
-  const [isEnabled, setIsEnabled] = useState(true);
+  const [isEnabled, setIsEnabled] = useState(false);
   const [scribbleCount, setScribbleCount] = useState(0);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -338,13 +338,11 @@ const LaserCanvas = ({
       if (key === resolvedHotkeys.laser) {
         event.preventDefault();
         setMode("laser");
-        setIsEnabled(true);
         return;
       }
       if (key === resolvedHotkeys.scribble) {
         event.preventDefault();
         setMode("scribble");
-        setIsEnabled(true);
         return;
       }
       if (key === resolvedHotkeys.clear) {

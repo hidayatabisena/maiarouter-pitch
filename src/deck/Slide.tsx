@@ -1,4 +1,5 @@
 import { PropsWithChildren } from "react";
+import LaserCanvas from "../components/LaserCanvas";
 
 type SlideProps = PropsWithChildren<{
   className?: string;
@@ -13,11 +14,12 @@ export default function Slide({
   return (
     <div className="w-[1280px] max-w-[95vw] aspect-video mx-auto print:w-full print:max-w-none print:aspect-auto print:h-auto">
       <div
-        className={`slide panel w-full h-full rounded-2xl shadow-soft p-10 flex flex-col justify-center print:h-auto print:min-h-[720px] ${className} ${
+        className={`relative slide panel w-full h-full rounded-2xl shadow-soft p-10 flex flex-col justify-center overflow-hidden print:h-auto print:min-h-[720px] ${className} ${
           printBreak ? "print-page-break" : ""
         }`}
       >
-        {children}
+        <div className="relative z-10 h-full w-full">{children}</div>
+        <LaserCanvas />
       </div>
     </div>
   );

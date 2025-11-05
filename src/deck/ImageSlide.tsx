@@ -1,4 +1,5 @@
-import type { PropsWithChildren } from "react";
+import { PropsWithChildren } from "react";
+import LaserCanvas from "../components/LaserCanvas";
 
 type ImageSlideProps = PropsWithChildren<{
   className?: string;
@@ -19,7 +20,7 @@ export default function ImageSlide({
       }`}
     >
       <div
-        className={`w-full h-full rounded-2xl overflow-hidden border border-white/10 shadow-soft bg-black/60 ${className}`}
+        className={`relative w-full h-full rounded-2xl overflow-hidden border border-white/10 shadow-soft bg-black/60 ${className}`}
       >
         <img
           src="https://res.cloudinary.com/moyadev/image/upload/v1762307117/maia/ai-subscriptions_qbvmma.jpg"
@@ -27,6 +28,7 @@ export default function ImageSlide({
           className="w-full h-full object-cover"
           loading="lazy"
         />
+        <LaserCanvas />
       </div>
     </div>
   );

@@ -37,6 +37,16 @@
   .progress-bar {
     @apply h-full bg-maia-accent;
   }
+  .laser-overlay {
+    @apply pointer-events-none select-none;
+  }
+  .laser-path {
+    filter: drop-shadow(0 0 12px rgba(138, 196, 75, 0.45));
+    opacity: 0.9;
+  }
+  .laser-path--fade {
+    animation: laser-path-fade 900ms ease-out forwards;
+  }
 }
 
 @layer utilities {
@@ -53,6 +63,18 @@
   100% {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@keyframes laser-path-fade {
+  0% {
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
   }
 }
 

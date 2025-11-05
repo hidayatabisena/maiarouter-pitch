@@ -1,9 +1,9 @@
-import { useMemo, useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Deck from "./deck/Deck";
 import slides from "./slides";
 
 export default function App() {
-  const total = useMemo(() => slides.length, []);
+  const total = slides.length;
   const [printMode, setPrintMode] = useState(false);
 
   useEffect(() => {

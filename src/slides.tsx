@@ -7,15 +7,17 @@ import IframeDemoSlide from "./slides/IframeDemoSlide";
 import RoadmapSlide from "./slides/RoadmapSlide";
 import ThanksSlide from "./slides/ThanksSlide";
 
-const slides = [
-  <TitleSlide key="title" />,
-  <AgendaSlide key="agenda" />,
-  <ArchitectureSlide key="architecture" />,
-  <LatencyCostSlide key="latency" />,
-  <PoliciesSlide key="policies" />,
-  <IframeDemoSlide key="iframe" />,
-  <RoadmapSlide key="roadmap" />,
-  <ThanksSlide key="thanks" />
+export type SlideComponent = () => JSX.Element;
+
+const slides: SlideComponent[] = [
+  TitleSlide,
+  AgendaSlide,
+  ArchitectureSlide,
+  LatencyCostSlide,
+  PoliciesSlide,
+  IframeDemoSlide,
+  RoadmapSlide,
+  ThanksSlide
 ];
 
 export default slides;

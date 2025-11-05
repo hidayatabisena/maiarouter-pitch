@@ -1,15 +1,15 @@
 import {
-  ReactNode,
   useCallback,
   useEffect,
   useMemo,
   useRef,
-  useState
+  useState,
+  type ComponentType
 } from "react";
 import useHashIndex from "./useHashIndex";
 
 type DeckProps = {
-  slides: ReactNode[];
+  slides: ComponentType[];
   total: number;
   printMode?: boolean;
   onTogglePrint?: () => void;
@@ -78,6 +78,21 @@ export default function Deck({
   const { active: fullscreenActive, toggle: toggleFullscreen } =
     useFullscreen(containerRef);
 
+  useEffect(() => {
+    if (printMode && fullscreenActive) {
+      const doc: any = document;
+      if (doc.exitFullscreen) {
+        doc.exitFullscreen().catch(() => {});
+      } else if (doc.webkitExitFullscreen) {
+        doc.webkitExitFullscreen();
+      } else if (doc.mozCancelFullScreen) {
+        doc.mozCancelFullScreen();
+      } else if (doc.msExitFullscreen) {
+        doc.msExitFullscreen();
+      }
+    }
+  }, [printMode, fullscreenActive]);
+
   const onKey = useCallback(
     (event: KeyboardEvent) => {
       if (event.defaultPrevented) return;
@@ -144,12 +159,14 @@ export default function Deck({
     return (index / (max - 1)) * 100;
   }, [index, max]);
 
+  const ActiveSlide = slides[index];
+
   return (
     <div
       ref={containerRef}
       tabIndex={-1}
       data-fullscreen={fullscreenActive ? "true" : "false"}
-      className="min-h-screen flex flex-col bg-maia-base"
+      className="min-h-screen flex flex-col bg-maia-base focus:outline-none focus-visible:outline-none"
     >
       <header className="print-hidden sticky top-0 z-20 backdrop-blur supports-[backdrop-filter]:bg-maia-base/60 bg-maia-base/80 border-b border-white/10">
         <div className="mx-auto max-w-6xl w-full px-4 py-2 flex items-center justify-between">
@@ -220,13 +237,13 @@ export default function Deck({
             key={index}
             className="w-full animate-slide motion-reduce:animate-none"
           >
-            {slides[index]}
+            <ActiveSlide />
           </div>
         ) : (
           <div className="w-full space-y-8">
-            {slides.map((slide, i) => (
+            {slides.map((SlideComponent, i) => (
               <div key={i} className="w-full">
-                {slide}
+                <SlideComponent />
               </div>
             ))}
           </div>

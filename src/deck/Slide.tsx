@@ -15,9 +15,9 @@ export default function Slide({
   printBreak = true
 }: SlideProps) {
   return (
-    <div className="w-[1280px] max-w-[95vw] aspect-video mx-auto">
+    <div className="w-[1280px] max-w-[95vw] aspect-video mx-auto print:w-full print:max-w-none print:aspect-auto print:h-auto">
       <div
-        className={`slide panel w-full h-full rounded-2xl shadow-soft p-10 flex flex-col justify-center ${className} ${
+        className={`slide panel w-full h-full rounded-2xl shadow-soft p-10 flex flex-col justify-center print:h-auto print:min-h-[720px] ${className} ${
           printBreak ? "print-page-break" : ""
         }`}
       >

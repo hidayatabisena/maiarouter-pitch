@@ -216,11 +216,18 @@ export default function Deck({
 
       <main className="flex-1 flex items-center justify-center py-6">
         {!printMode ? (
-          <div className="w-full">{slides[index]}</div>
+          <div
+            key={index}
+            className="w-full animate-slide motion-reduce:animate-none"
+          >
+            {slides[index]}
+          </div>
         ) : (
           <div className="w-full space-y-8">
             {slides.map((slide, i) => (
-              <div key={i}>{slide}</div>
+              <div key={i} className="w-full">
+                {slide}
+              </div>
             ))}
           </div>
         )}

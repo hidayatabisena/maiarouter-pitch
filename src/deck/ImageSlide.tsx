@@ -10,7 +10,7 @@ type ImageSlideProps = PropsWithChildren<{
  */
 export default function ImageSlide({
   className = "",
-  printBreak = true
+  printBreak = true,
 }: ImageSlideProps) {
   return (
     <div
@@ -23,7 +23,7 @@ export default function ImageSlide({
       >
         <img
           src="https://res.cloudinary.com/moyadev/image/upload/v1762307117/maia/ai-subscriptions_qbvmma.jpg"
-          alt="MAIA Router subscription orchestration overview"
+          alt="MAIA AI Platform"
           className="w-full h-full object-cover"
           loading="lazy"
         />

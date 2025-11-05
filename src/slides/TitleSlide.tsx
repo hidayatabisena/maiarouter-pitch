@@ -10,15 +10,29 @@ export default function TitleSlide() {
             MAIA AI Platform
           </div>
           <h1 className="text-5xl sm:text-6xl font-semibold leading-tight">
-            Intelligent <Accent>Routing</Accent> for Modern AI Apps
+            Launch Your Own <Accent>Private AI</Accent> Workspace — In Minutes.
           </h1>
           <p className="text-white/80 text-lg max-w-xl">
-            A monochrome, production-ready routing layer for LLM workloads:
-            latency-aware, cost-efficient, and policy-driven. Built for scale.
+            Untuk tim & komunitas Anda, akses beragam AI model dalam satu
+            platform, dan konteks data internal.
           </p>
           <div className="flex items-center gap-3">
-            <button className="btn">Get Started</button>
-            <button className="btn-ghost">Docs</button>
+            <a
+              href="https://ai.moyahexagon.com/auth/register"
+              target="_blank"
+              rel="noreferrer"
+              className="btn inline-flex items-center gap-2"
+            >
+              Get Started
+            </a>
+            <a
+              href="https://docs.maia.id/introduction"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-ghost inline-flex items-center gap-2"
+            >
+              Docs
+            </a>
           </div>
           <div className="mt-auto text-xs text-white/50">
             Press → to continue • P for print • F for fullscreen
@@ -32,7 +46,7 @@ export default function TitleSlide() {
             loading="lazy"
           />
           <figcaption className="sr-only">
-            Concept art of the MAIA Router orchestration surface.
+            Open AI recognition for PT. Mayar Kernel Supernova.
           </figcaption>
         </figure>
       </div>

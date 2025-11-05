@@ -4,7 +4,7 @@ import {
   useMemo,
   useRef,
   useState,
-  type ComponentType
+  type ComponentType,
 } from "react";
 import useHashIndex from "./useHashIndex";
 
@@ -71,7 +71,7 @@ export default function Deck({
   slides,
   total,
   printMode = false,
-  onTogglePrint
+  onTogglePrint,
 }: DeckProps) {
   const { index, setIndex, next, prev, first, last, max } = useHashIndex(total);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -142,7 +142,7 @@ export default function Deck({
           break;
       }
     },
-    [first, last, next, prev, printMode, onTogglePrint, toggleFullscreen]
+    [first, last, next, prev, printMode, onTogglePrint, toggleFullscreen],
   );
 
   useEffect(() => {
@@ -251,8 +251,8 @@ export default function Deck({
       </main>
 
       <footer className="print-hidden sticky bottom-0 z-10 px-4 py-2 text-center text-xs text-white/50">
-        MAIA Router — AI Platform • Use ←/→ or H/L, Space, Home/End • P: Print •
-        F: Fullscreen
+        MAIA AI Platform - Unified Many LLMs into single dashboard • Use ←/→ or
+        H/L, Space, Home/End • P: Print • F: Fullscreen
       </footer>
     </div>
   );

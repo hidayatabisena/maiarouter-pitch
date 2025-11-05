@@ -5,10 +5,6 @@ type SlideProps = PropsWithChildren<{
   printBreak?: boolean;
 }>;
 
-/**
- * Standard slide wrapper with 16:9 aspect, responsive sizing,
- * centered content, and themed panel surface.
- */
 export default function Slide({
   children,
   className = "",

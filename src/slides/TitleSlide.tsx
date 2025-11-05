@@ -7,7 +7,7 @@ export default function TitleSlide() {
       <div className="h-full grid md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-10 items-center">
         <div className="flex flex-col items-start gap-6">
           <div className="text-white/70 text-sm uppercase tracking-[0.2em]">
-            MAIA Router / AI Platform
+            MAIA AI Platform
           </div>
           <h1 className="text-5xl sm:text-6xl font-semibold leading-tight">
             Intelligent <Accent>Routing</Accent> for Modern AI Apps

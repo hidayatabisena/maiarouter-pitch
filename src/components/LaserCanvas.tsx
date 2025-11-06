@@ -382,21 +382,24 @@ const LaserCanvas = ({
   };
 
   return (
-    <div className="absolute inset-0" style={{ zIndex }}>
-      <div
-        ref={containerRef}
-        className={`absolute inset-0 ${cursorClass}`}
-        style={{
-          pointerEvents: overlayActive ? "auto" : "none",
-          touchAction: overlayActive ? "none" : undefined
-        }}
-      >
-        <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+    <>
+      <div className="absolute inset-0 pointer-events-none" style={{ zIndex }}>
+        <div
+          ref={containerRef}
+          className={`absolute inset-0 ${cursorClass}`}
+          style={{
+            pointerEvents: overlayActive ? "auto" : "none",
+            touchAction: overlayActive ? "none" : undefined
+          }}
+        >
+          <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+        </div>
       </div>
 
       <div
         data-laser-toolbar
         className="pointer-events-auto absolute top-4 right-4 flex items-center gap-1 rounded-lg border border-white/10 bg-slate-900/85 px-2.5 py-1.5 text-xs text-white shadow-lg backdrop-blur"
+        style={{ zIndex: zIndex + 1 }}
       >
         <button
           type="button"
@@ -452,7 +455,7 @@ const LaserCanvas = ({
           {overlayActive ? "Disable" : "Enable"}
         </button>
       </div>
-    </div>
+    </>
   );
 };
 

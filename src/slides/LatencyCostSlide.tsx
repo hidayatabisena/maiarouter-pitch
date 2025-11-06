@@ -10,46 +10,56 @@ type UseCase = {
 
 const useCases: UseCase[] = [
   {
-    title: "Realtime Support Triage",
+    title: "Internal Tools",
     summary:
-      "Chat agent memerlukan respons <100ms saat lonjakan tiket. MAIA menyeimbangkan model premium dan ekonomis secara adaptif.",
+      "MAIA digunakan sebagai ChatGPT versi Internal kantor, dimana tim bisa mengakses beragam AI dalam satu domain perusahaan. Private serta menggunakan branding sendiri.",
     details: [
       {
-        heading: "Model Mix Dinamis",
+        heading: "Private",
         description:
-          "Mulai dari GPT-4o mini untuk klasifikasi cepat, naik ke Claude 3.5/ Gemini 1.5 untuk kasus eskalasi bernilai tinggi.",
+          "Data tidak digunakan untuk training model publik. AI Model di MAIA tidak membawa keluar data Anda.",
       },
       {
-        heading: "Hedging & Timeout Pintar",
+        heading: "Akses Terbatas",
         description:
-          "Hedging otomatis ke provider cadangan jika latensi melewati P95. MAIA menjaga SLA tanpa membakar biaya berlebih.",
+          "Hanya untuk pengguna yang sudah diberi izin dan untuk internal perusahaan. Bukan umum seperti ChatGPT.",
       },
       {
-        heading: "Feedback Loop",
+        heading: "Kontrol Penuh",
         description:
-          "Rating agent langsung menyesuaikan bobot routing pada jam sibuk sehingga kualitas tetap konsisten.",
+          "Anda bisa hapus, kelola, invite user, upload data kapan saja.",
+      },
+      {
+        heading: "Budget",
+        description:
+          "Biaya yang lebih terjangkau dibandingkan user langganan satu-persatu AI modelnya.",
       },
     ],
   },
   {
-    title: "Batch Prompting yang Sensitif Budget",
+    title: "New Business Unit",
     summary:
-      "Tim riset menjalankan ribuan evaluasi prompt tiap malam. Fokusnya menjaga konsistensi hasil sambil mengontrol spend.",
+      "Dengan MAIA yang bisa di Whitelabel sehingga Tenant bisa punya own-branded AI nya sendiri, maka Tenant bisa membuka akses AI agar publik bisa berlangganan.",
     details: [
       {
-        heading: "Policy Cost Guardrail",
+        heading: "Unlimited Team",
         description:
-          "MAIA mendistribusikan pekerjaan ke Mistral Large, Qwen-QA, dan Deepseek sesuai target kualitas yang ditetapkan boss fight.",
+          "Bisa memisahkan mana akses internal, mana akses untuk publik dengan cara membuat Team.",
       },
       {
-        heading: "Token Budget Awareness",
+        heading: "Limit Model",
         description:
-          "Batas token per eksperimen dan per tenant dijaga. Jika mendekati limit, MAIA otomatis mengurangi konteks atau fallback.",
+          "Bisa leluasa mengatur limit model untuk internal maupun external.",
       },
       {
-        heading: "Observability Terpadu",
+        heading: "Support User dalam jumlah besar",
         description:
-          "Dashboard memperlihatkan spend, kualitas, dan latensi per model sehingga tim tahu kapan perlu tune ulang prompt.",
+          "Invite User sebanyak-banyaknya ke dalam platform AI Anda. Dan bisa di monetisasi tentunya.",
+      },
+      {
+        heading: "Monetisasi",
+        description:
+          "Tentukan harga langganan yang jauh lebih murah dari ChatGPT, tapi user bisa dapat akses AI bukan hanya ChatGPT.",
       },
     ],
   },
@@ -63,15 +73,15 @@ export default function LatencyCostSlide() {
       <div className="space-y-6">
         <div>
           <p className="text-xs uppercase tracking-[0.35em] text-white/50">
-            Optimasi Latensi &amp; Cost
+            Use Case MAIA
           </p>
           <h2 className="mt-2 text-3xl sm:text-4xl font-semibold leading-tight">
-            <Accent>MAIA Orchestrator</Accent> menjaga pengalaman cepat sekaligus
-            efisien — cukup pilih use case yang ingin diatur.
+            <Accent>SECARA UMUM</Accent> ada dua use case dari hasil Whitelabel
+            MAIA.
           </h2>
           <p className="mt-3 text-sm text-white/70 max-w-2xl">
-            Klik salah satu kartu untuk melihat bagaimana MAIA mengatur model,
-            anggaran, dan feedback loop sesuai kebutuhan tim Anda.
+            Klik salah satu kartu untuk melihat bagaimana use case MAIA setelah
+            di Whitelabel.
           </p>
         </div>
 

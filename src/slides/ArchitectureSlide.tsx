@@ -56,7 +56,7 @@ const llmIcons = [
     alt: "OpenRouter",
     top: "5%",
     left: "34%",
-    animate: "animate-float-medium",
+    animate: "animate-float-fast",
   },
   {
     src: "/perplexity-color.svg",
@@ -84,7 +84,7 @@ const llmIcons = [
     alt: "xAI Grok",
     top: "16%",
     left: "18%",
-    animate: "animate-float-medium",
+    animate: "animate-float-slow",
   },
 ];
 
@@ -95,7 +95,7 @@ export default function ArchitectureSlide() {
         <div className="space-y-6">
           <div className="space-y-3">
             <p className="text-xs uppercase tracking-[0.35em] text-white/50">
-              Unified LLM Control Plane
+              Unified LLM Control Panel
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold leading-tight">
               MAIA mengubah integrasi{" "}
@@ -116,8 +116,8 @@ export default function ArchitectureSlide() {
                   Satu pintu untuk semua provider
                 </p>
                 <p className="text-white/65">
-                  Simpan kredensial, anggaran, dan kebijakan di control plane
-                  MAIA. Tenant tinggal klik untuk memilih model yang tersedia.
+                  Simpan kredensial, budget, dan limit di control panel MAIA.
+                  Tenant tinggal klik untuk memilih model yang tersedia.
                 </p>
               </div>
             </li>
@@ -125,11 +125,11 @@ export default function ArchitectureSlide() {
               <span className="text-maia-accent font-semibold">02</span>
               <div>
                 <p className="font-medium text-white/90">
-                  Routing cerdas &amp; fleksibel
+                  Biaya Langganan Terjangkau
                 </p>
                 <p className="text-white/65">
-                  MAIA otomatis menangani fallback, mixing model, serta metadata
-                  audit sehingga developer fokus pada pengalaman pengguna.
+                  Pengguna tidak perlu lagi subscribe satu persatu. Cukup satu
+                  akun bisa mengakses beragam AI model pilihan.
                 </p>
               </div>
             </li>
@@ -137,11 +137,11 @@ export default function ArchitectureSlide() {
               <span className="text-maia-accent font-semibold">03</span>
               <div>
                 <p className="font-medium text-white/90">
-                  Observability konsisten
+                  Support AI Tools & Plugin
                 </p>
                 <p className="text-white/65">
-                  Token usage, latensi, dan feedback dinormalisasi untuk seluruh
-                  provider—mudah dibandingkan dan dioptimalkan.
+                  Platform MAIA senantiasa dikembangkan mengikuti apa yang
+                  sedang hype. Sehingga Tenant bisa fokus menjadi enabler.
                 </p>
               </div>
             </li>
@@ -172,7 +172,7 @@ export default function ArchitectureSlide() {
                 MAIA Hub
               </span>
               <p className="text-lg font-semibold text-white leading-snug">
-                Routing dinamis.
+                Multi Model.
                 <br />
                 Billing terpusat.
                 <br />

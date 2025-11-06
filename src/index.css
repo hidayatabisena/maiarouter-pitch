@@ -47,6 +47,12 @@
   .laser-path--fade {
     animation: laser-path-fade 900ms ease-out forwards;
   }
+  .marquee-track {
+    @apply inline-flex items-center;
+    min-width: 200%;
+    animation: marquee 26s linear infinite;
+    will-change: transform;
+  }
 }
 
 @layer utilities {
@@ -102,10 +108,10 @@
 
 @keyframes marquee {
   0% {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 

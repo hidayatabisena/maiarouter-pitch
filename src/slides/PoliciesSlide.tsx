@@ -3,14 +3,22 @@ import Slide from "../deck/Slide";
 import Accent from "./Accent";
 
 const marqueeItems = [
-  "Policy Engine & Guardrails",
-  "Realtime Metrics",
-  "Budget Aware Routing",
-  "Prompt Playground",
-  "Auto Hedging",
-  "Audit Trail",
-  "Fine-tuned Model Registry",
-  "Team & Tenant Management",
+  "Image Generation",
+  "Video Generation",
+  "Deep Research",
+  "Image Editor",
+  "Product Photoshoot",
+  "Website Generator",
+  "Voice Transcription",
+  "Lip-sync Generation",
+  "Text-to-speech",
+  "Music & Song Generation",
+  "Voice Changer & Auto Dubbing",
+  "Plagiarism Checker",
+  "Youtube Summarizer",
+  "AI Detector",
+  "Character Creator & Editor",
+  "3D Model Generator",
 ];
 
 export default function PoliciesSlide() {
@@ -21,18 +29,18 @@ export default function PoliciesSlide() {
       <div className="flex h-full flex-col gap-6">
         <header className="space-y-2">
           <p className="text-xs uppercase tracking-[0.35em] text-white/50">
-            MAIA Capabilities
+            Fitur-fitur AI di MAIA
           </p>
           <h2 className="text-3xl sm:text-4xl font-semibold leading-tight text-white">
-            Konektivitas <Accent>LLM + infra internal</Accent> diorkestrasi dalam
-            satu platform yang bisa disesuaikan.
+            Konektivitas <Accent>LLM + infra internal</Accent> diorkestrasi
+            dalam satu platform yang bisa disesuaikan.
           </h2>
         </header>
 
         <div className="relative overflow-hidden rounded-xl border border-white/10 bg-maia-panel/60 py-3 text-sm font-medium text-maia-accent tracking-wide">
-          <div className="animate-marquee whitespace-nowrap">
+          <div className="marquee-track whitespace-nowrap">
             {marqueeItems.concat(marqueeItems).map((item, idx) => (
-              <span key={`${item}-${idx}`} className="mx-6">
+              <span key={`${item}-${idx}`} className="mx-6 inline-flex items-center">
                 {item}
                 <span className="mx-6 text-white/30">|</span>
               </span>

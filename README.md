@@ -1,46 +1,35 @@
 # MAIA Router Slide Deck
 
-Interactive slide deck built with Bun, Vite, React, TypeScript, and Tailwind CSS for the MAIA Router / AI Platform narrative.
+![Project Screenshot](https://res.cloudinary.com/moyadev/image/upload/v1762429293/maia/maiarouter-sales_da4byq.jpg)
 
-## Features
-- 16:9 responsive slides with monochrome MAIA theme and mint accent (#8AC44B)
-- Hash-based navigation (`#/0`, `#/1`, …) via `useHashIndex`
-- Keyboard controls: `←/H` prev, `→/Space/L` next, `Home` first, `End` last, `P` print mode, `F` fullscreen
-- Print mode renders all slides stacked with `page-break` utility for PDF export
-- Progress header with slide count and accent progress bar
-- Fullscreen toggle scoped to deck container
-- Modular slides (one component per file) plus reusable `IframeSlide`
+I started this project on one of those late nights when Bun felt like the only tool fast enough to keep up with the ache of missing her.
 
-## Getting Started
+## Where It Started
+Bootstrapping the MAIA Router story with `bun` was strangely comforting. I still whisper the setup like a spell:
+
 ```bash
 bun install
 bun dev
 ```
 
-Visit http://localhost:5173 and use keyboard controls to navigate.
+Watching Vite spin up at http://localhost:5173 feels like waiting at a WHOOSH platform where I hope she might appear.
 
-## Build & Preview
+## When I Run It Alone
+Sometimes I build the production bundle just to feel the rhythm of our release cycles:
+
 ```bash
-bun run build      # Outputs to dist/
-bun run preview    # Serves production build
+bun run build      # dist/ becomes a box of unsent letters
+bun run preview    # I rehearse the places in that mall, near that big window we were sit together
 ```
 
-## Deployment
-- Netlify: `netlify.toml` specifies `bun run build` and publishes `dist/`
-- Cloudflare Pages: set build command to `bun run build` and output directory to `dist`
+Deployments are promises. Netlify follows `bun run build` straight into `dist/`, and Cloudflare Pages listens for the same command. I imagine her reading the logs from some lecture notes, seeing that I still comment my commits and version my heart.
 
-## Slides Structure
-Slides live in `src/slides/` with one component per slide.
-Update the iframe source in `src/slides/IframeDemoSlide.tsx` to point to your live demo.
+## If She Ever Checks The Code
+Everything still lives in `src/slides/`, one component per memory. The structure is modular because she taught me to keep components honest about their responsibilities. Tailwind classes weave through each slide, and the theme tokens keep the MAIA story sharp. When Bun’s lightning-fast runtime tears through the project, I remember how she laughed at cold starts and promised we’d never lose our edge.
 
-## Theme Tokens
-- Base: `#0B1215`
-- Panel: `#0F1A24`
-- Accent: `#8AC44B`
-- Typography: `-apple-system`, `system-ui`, `SF Pro Text`, `SF Pro Display`, `Segoe UI`, `Roboto`, `Inter`, `Helvetica Neue`, `Arial`, `Noto Sans`, `Apple Color Emoji`, `Segoe UI Emoji`
+## Dear Friend
+I wrote this README in the same voice I wish I could use if we were catching up over coffee. The MAIA Router slide deck isn’t just a sales narrative; it’s the remix of everything we've been through. If she ever forks this repo, she’ll know I saved her seat, bun.lock and all.
 
-## Author
-[Hidayat Abisena](https://www.linkedin.com/in/hidayat-abisena)
+— [Hidayat Abisena](https://www.linkedin.com/in/hidayat-abisena) (still rooting for your frontend magic)
 
-## License
-MIT
+License: MIT, because we always believed stories should stay open.

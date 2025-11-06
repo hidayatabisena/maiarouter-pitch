@@ -65,6 +65,9 @@
   .animate-orbit {
     animation: orbit 16s linear infinite;
   }
+  .animate-marquee {
+    animation: marquee 18s linear infinite;
+  }
 }
 
 @keyframes fade-in {
@@ -94,6 +97,15 @@
   }
   100% {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 

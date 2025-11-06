@@ -1,30 +1,80 @@
+import { useState } from "react";
 import Slide from "../deck/Slide";
+import Accent from "./Accent";
+
+const marqueeItems = [
+  "Policy Engine & Guardrails",
+  "Realtime Metrics",
+  "Budget Aware Routing",
+  "Prompt Playground",
+  "Auto Hedging",
+  "Audit Trail",
+  "Fine-tuned Model Registry",
+  "Team & Tenant Management",
+];
 
 export default function PoliciesSlide() {
+  const [showPreview, setShowPreview] = useState(false);
+
   return (
     <Slide printBreak>
-      <h2 className="text-3xl font-semibold mb-6">Routing Policies</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="panel p-4">
-          <div className="text-sm text-white/60 mb-1">Policy</div>
-          <div className="text-white font-medium">maia.low_latency</div>
-          <div className="text-xs text-white/60 mt-2">
-            Hedge early, cut slow, prefer minimum effective context.
+      <div className="flex h-full flex-col gap-6">
+        <header className="space-y-2">
+          <p className="text-xs uppercase tracking-[0.35em] text-white/50">
+            MAIA Capabilities
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-semibold leading-tight text-white">
+            Konektivitas <Accent>LLM + infra internal</Accent> diorkestrasi dalam
+            satu platform yang bisa disesuaikan.
+          </h2>
+        </header>
+
+        <div className="relative overflow-hidden rounded-xl border border-white/10 bg-maia-panel/60 py-3 text-sm font-medium text-maia-accent tracking-wide">
+          <div className="animate-marquee whitespace-nowrap">
+            {marqueeItems.concat(marqueeItems).map((item, idx) => (
+              <span key={`${item}-${idx}`} className="mx-6">
+                {item}
+                <span className="mx-6 text-white/30">|</span>
+              </span>
+            ))}
           </div>
         </div>
-        <div className="panel p-4">
-          <div className="text-sm text-white/60 mb-1">Policy</div>
-          <div className="text-white font-medium">maia.cost_saver</div>
-          <div className="text-xs text-white/60 mt-2">
-            Route to mid-tier models with burst to premium on failure.
-          </div>
-        </div>
-        <div className="panel p-4">
-          <div className="text-sm text-white/60 mb-1">Policy</div>
-          <div className="text-white font-medium">maia.quality_bias</div>
-          <div className="text-xs text-white/60 mt-2">
-            Favor top models for critical prompts; shrink context adaptively.
-          </div>
+
+        <div
+          className="relative flex-1 overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-soft transition hover:border-maia-accent/40 focus-within:border-maia-accent/40"
+          onMouseEnter={() => setShowPreview(true)}
+          onMouseLeave={() => setShowPreview(false)}
+          onFocus={() => setShowPreview(true)}
+          onBlur={() => setShowPreview(false)}
+          tabIndex={0}
+          aria-describedby="policies-preview"
+        >
+          <img
+            src="https://res.cloudinary.com/moyadev/image/upload/v1762389356/maia/partners_i55bwf.jpg"
+            alt="Partner ecosystem of MAIA AI Platform"
+            className="h-full w-full object-contain"
+            loading="lazy"
+          />
+          <span id="policies-preview" className="sr-only">
+            Arahkan kursor untuk melihat pratinjau penuh partner MAIA.
+          </span>
+
+          {showPreview && (
+            <div
+              className="absolute inset-0 z-30 flex items-center justify-center bg-black/70 backdrop-blur-sm transition-opacity duration-200"
+              role="dialog"
+              aria-label="Pratinjau partner MAIA"
+              onMouseLeave={() => setShowPreview(false)}
+            >
+              <div className="max-h-[86%] max-w-[86%] overflow-auto rounded-2xl border border-white/20 bg-black/60 p-3 shadow-soft cursor-grab active:cursor-grabbing">
+                <img
+                  src="https://res.cloudinary.com/moyadev/image/upload/v1762389356/maia/partners_i55bwf.jpg"
+                  alt="Partner ecosystem of MAIA AI Platform enlarged"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </Slide>
